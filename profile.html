@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELINE | Profilim</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    color: white;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    color: #d4af37;
+    font-size: 28px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.profile {
+    max-width: 550px;
+    margin: 30px auto;
+    background: #1c1c1c;
+    border: 1px solid #b18a20;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #d4af37;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b18a20;
+    border-radius: 7px;
+    background: #292929;
+    color: white;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #d4af37;
+    color: black;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #d4af37;
+    margin-top: 20px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>AURELINE</header>
+
+<div class="profile">
+
+    <div class="avatar">👤</div>
+
+    <h2>PROFİLİM</h2>
+    <!-- PREMIUM STATUS -->
+
+<div class="vip-card">
+
+    <div class="vip-crown">👑</div>
+
+    <h3>AURELINE VIP</h3>
+
+    <p class="vip-status" id="vipStatus">
+        PREMIUM ÜZVLÜYÜ YOXDUR
+    </p>
+
+    <div class="vip-price">4.99 AZN / AY</div>
+
+    <p id="vipExpiry">Üzvlük aktiv deyil</p>
+
+    <button onclick="window.location.href='index.html'">
+        PREMIUM-A BAX
+    </button>
+
+</div>
+
+    <label>Ad və soyad</label>
+    <input id="name" placeholder="Adınızı yazın">
+
+    <label>E-poçt</label>
+    <input id="email" type="email" placeholder="E-poçtunuz">
+
+    <label>Telefon</label>
+    <input id="phone" type="tel" placeholder="Telefon nömrəniz">
+
+    <label>Çatdırılma ünvanı</label>
+    <input id="address" placeholder="Ünvanınız">
+
+    <button onclick="saveProfile()">Məlumatları yadda saxla</button>
+    <button onclick="window.location.href='orders.html'">
+    📦 Sifarişlərim
+</button>
+
+    <a class="back" href="index.html">← Mağazaya qayıt</a>
+
+</div>
+
+<script>
+function saveProfile() {
+    const profile = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+    };
+
+    localStorage.setItem("aurelineProfile", JSON.stringify(profile));
+
+    alert("Profil məlumatları yadda saxlandı! ❤️");
+}
+
+const saved = JSON.parse(
+    localStorage.getItem("aurelineProfile") || "null"
+);
+
+if (saved) {
+    document.getElementById("name").value = saved.name || "";
+    document.getElementById("email").value = saved.email || "";
+    document.getElementById("phone").value = saved.phone || "";
+    document.getElementById("address").value = saved.address || "";
+}
+// VIP STATUSUNU GÖSTƏR
+const vip = JSON.parse(
+    localStorage.getItem("aurelinePremium") || "null"
+);
+
+const vipStatus = document.getElementById("vipStatus");
+const vipExpiry = document.getElementById("vipExpiry");
+
+if (vip && vip.active && vip.expiresAt > Date.now()) {
+    if (vipStatus) {
+        vipStatus.textContent = "👑 PREMIUM ÜZVLÜYÜ AKTİVDİR";
+    }
+
+    if (vipExpiry) {
+        vipExpiry.textContent =
+            "Bitmə tarixi: " +
+            new Date(vip.expiresAt).toLocaleDateString("az-AZ");
+    }
+} else {
+    if (vipStatus) {
+        vipStatus.textContent = "PREMIUM ÜZVLÜYÜ YOXDUR";
+    }
+
+    if (vipExpiry) {
+        vipExpiry.textContent = "Üzvlük aktiv deyil";
+    }
+}
+</script>
+
+</body>
+</html>

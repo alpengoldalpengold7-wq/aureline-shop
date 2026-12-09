@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>AURELINE SHOP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Açılış animasiyası -->
+     <div class="splash" id="splash">
+        <h1>AURELINE</h1>
+        <p>SHOP</p>
+     </div>
+
+     <!-- Mağaza -->
+      <div class="store" id="store">
+
+        <header>
+            <div class="logo">AURELINE<span>SHOP</span></div>
+
+            <div class="header-icons">
+    <button id="favoriteBtn" type="button">♡</button>
+    <button id="cartBtn" type="button">♧</button>
+    <button id="menuBtn" type="button">☰</button>
+</div>
+</header>
+<!-- AÇILAN MENYU -->
+<div id="menuPanel" class="menu-panel">
+    <a href="index.html">⌂ Ana səhifə</a>
+    <a href="#products">🛍 Məhsullar</a>
+    <a href="cart.html">🛒 Səbətim</a>
+    <a href="profile.html">♙ Profilim</a>
+    <a href="admin.html">👑 Admin Panel</a>
+</div>
+<div id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+        <h2>Səbətim 🛒</h2>
+        <button id="closeCartBtn">×</button>
+    </div>
+
+    <div id="cartItems">
+        <p>Səbət hələ boşdur ❤️</p>
+    </div>
+
+    <div class="cart-footer">
+    <h3>Ümumi: <span id="cartTotal">0 ₼</span></h3>
+
+    <button id="checkoutBtn" class="checkout-btn">
+        SİFARİŞİ RƏSMİLƏŞDİR →
+    </button>
+</div>
+</div>
+
+<!-- SİFARİŞ FORMASI -->
+<div class="checkout-modal" id="checkoutModal">
+
+    <div class="checkout-box">
+
+        <button type="button" id="closeCheckout">×</button>
+
+        <h2>Sifariş məlumatları</h2>
+        <p>Çatdırılma üçün məlumatları daxil edin ❤️</p>
+
+        <form id="checkoutForm">
+
+            <input type="text"
+                id="customerName"
+                placeholder="Ad və soyad"
+                required>
+
+            <input type="tel"
+                id="customerPhone"
+                placeholder="Telefon: +994..."
+                required>
+
+            <input type="text"
+                id="customerCity"
+                placeholder="Şəhər / Rayon"
+                required>
+
+            <textarea
+                id="customerAddress"
+                placeholder="Çatdırılma ünvanı"
+                required></textarea>
+
+            <textarea
+                id="customerNote"
+                placeholder="Əlavə qeyd (istəyə bağlı)"></textarea>
+
+            <button type="submit">
+                SİFARİŞİ TƏSDİQLƏ
+            </button>
+
+        </form>
+
+        <p id="checkoutMessage"></p>
+
+    </div>
+</div>
+        <!-- Axtarış -->
+         <div class="search">
+            <input type="text" placeholder="Məhsul və ya marka axtar...">
+            <button>⌕</button>
+         </div>
+
+         <!-- Kateqoriyalar -->
+          <nav class="categories">
+            <button>Hamısı</button>
+            <button>Qadın</button>
+            <button>Kişi</button>
+            <button>Çanta</button>
+            <button>Aksesuar</button>
+            <button>Gözəllik</button>
+          </nav>
+
+          <!-- Banner -->
+           <section class="banner">
+            <h2>DISCOVER YOUR STYLE</h2>
+            <p>AURELINE SHOP COLLECTION</p>
+            <button>İndi kəşf et</button>
+           </section>
+
+           <!-- Kateqoriya şəkilləri -->
+            <section class="section">
+                <h2>Kateqoriyalar</h2>
+                <div class="category-list">
+                    <div>👗<p>Geyim</p></div>
+                    <div>👜<p>Çantalar</p></div>
+                    <div>⌚<p>Saatlar</p></div>
+                    <div>💍<p>Bujiteriya</p></div>
+                    <div>👠<p>Qadın ayaqqabıları</p></div>
+                    <div>👟<p>Kişi ayaqqabıları</p></div>
+                </div>
+            </section>
+            <!-- Məhsullar -->
+             <section class="section">
+                <h2>Seçilmiş məhsullar</h2>
+                <div class="products" id="products"></div>
+             </section>
+
+             <!-- Aşağı menyu -->
+              <footer>
+    <button onclick="window.location.href='index.html'">
+        ⌂<span>Ana səhifə</span>
+    </button>
+                <button>▦<span>Kateqoriyalar</span></button>
+                <button>♡<span>Sevimlilər</span></button>
+                <button onclick="window.location.href='cart.html'">
+    🛒<span>Səbət</span>
+</button>
+                <button onclick="window.location.href='profile.html'">
+    ♙<span>Profil</span>
+</button>
+<button onclick="window.location.href='admin.html'">
+    👑<span>Admin Panel</span>
+</button>
+              </footer>
+
+            </div>
+
+           
+            <!-- PREMIUM DÜYMƏSİ -->
+<button class="premium-open-btn" id="premiumOpen">
+    👑 Premium
+</button>
+
+<!-- PREMIUM PAKET -->
+<div class="premium-modal" id="premiumModal">
+
+    <div class="premium-card">
+
+        <button class="premium-close" id="premiumClose">×</button>
+
+        <div class="premium-crown">👑</div>
+
+        <h2>AURELINE</h2>
+        <h3>VIP PREMIUM</h3>
+
+        <p class="premium-subtitle">
+            Sənə özəl lüks alış-veriş təcrübəsi
+        </p>
+
+        <div class="premium-price">
+            <span>4.99</span>
+            <small>AZN / AY</small>
+        </div>
+
+        <div class="premium-benefits">
+            <p>✦ Xüsusi Premium endirimləri</p>
+            <p>✦ VIP üzvlük statusu</p>
+            <p>✦ Yeni kolleksiyalara erkən giriş</p>
+            <p>✦ Xüsusi hədiyyə kampaniyaları</p>
+            <p>✦ Premium müştəri üstünlükləri</p>
+        </div>
+
+        <button class="premium-join" id="premiumJoin">
+            PREMIUM-A QOŞUL
+        </button>
+
+        <p class="premium-note">
+            Aylıq üzvlük • 4.99 AZN
+        </p>
+
+        <p id="premiumMessage"></p>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELINE | Məhsul</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f6f4;
+    color: #333;
+}
+
+header {
+    background: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+header a {
+    text-decoration: none;
+    color: #555;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.product {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.gallery {
+    width: 100%;
+}
+
+.main-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.thumbnails img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid #eee;
+    flex-shrink: 0;
+}
+
+.details {
+    padding: 20px 0;
+}
+
+.details h1 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.price {
+    color: #d77c91;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.details p {
+    line-height: 1.7;
+    color: #777;
+}
+
+.details label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.details select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.add {
+    background: #d77c91;
+    color: white;
+}
+
+.favorite {
+    background: #f2e4e7;
+    color: #b45e76;
+}
+
+@media(max-width:700px) {
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .main-image {
+        height: 320px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AURELINE</div>
+    <a href="index.html">← Mağazaya qayıt</a>
+</header>
+
+<div class="container">
+    <div id="product"></div>
+</div>
+
+<script>
+const id = Number(
+    new URLSearchParams(window.location.search).get("id")
+);
+
+const products = JSON.parse(
+    localStorage.getItem("aurelineAllProducts") || "[]"
+);
+
+const product = products.find(item => Number(item.id) === id);
+
+const area = document.getElementById("product");
+
+if (!product) {
+
+    area.innerHTML = "<h2>Məhsul tapılmadı 😔</h2>";
+
+} else {
+
+    const favorites = JSON.parse(
+        localStorage.getItem("aurelineFavorites") || "[]"
+    );
+
+    const sizes = product.size
+        ? product.size.split(",").map(x => x.trim()).filter(Boolean)
+        : [];
+
+    const colors = product.color
+        ? product.color.split(",").map(x => x.trim()).filter(Boolean)
+        : [];
+
+    const images = product.images && product.images.length
+        ? product.images
+        : [product.image];
+
+    area.innerHTML = `
+        <div class="product">
+
+            <div class="gallery">
+
+                <img id="mainProductImage"
+                     src="${product.image}"
+                     alt="${product.name}"
+                     class="main-image">
+
+                <div class="thumbnails">
+                    ${images.map(image => `
+                        <img src="${image}"
+                             onclick="document.getElementById('mainProductImage').src=this.src">
+                    `).join("")}
+                </div>
+
+            </div>
+
+            <div class="details">
+
+                <h1>${product.name}</h1>
+
+                <div class="price">
+                    ${Number(product.price).toFixed(2)} AZN
+                </div>
+
+                <p>
+    ${product.description || "Bu məhsul haqqında əlavə məlumat yoxdur."}
+</p>
+
+                ${sizes.length ? `
+                    <label>Razmer seç:</label>
+                    <select id="selectedSize">
+                        <option value="">Razmer seç</option>
+                        ${sizes.map(size => `
+                            <option value="${size}">${size}</option>
+                        `).join("")}
+                    </select>
+                ` : ""}
+
+                ${colors.length ? `
+                    <label>Rəng seç:</label>
+                    <select id="selectedColor">
+                        <option value="">Rəng seç</option>
+                        ${colors.map(color => `
+                            <option value="${color}">${color}</option>
+                        `).join("")}
+                    </select>
+                ` : ""}
+
+                ${product.age ? `<p>Yaş: ${product.age}</p>` : ""}
+                ${product.material ? `<p>Material: ${product.material}</p>` : ""}
+                ${product.gender ? `<p>Cinsiyyət: ${product.gender}</p>` : ""}
+                ${product.stock > 0 ? `<p>Stokda: ${product.stock} ədəd</p>` : ""}
+
+                <button class="add" onclick="addToCart()">
+                    Səbətə əlavə et 🛒
+                </button>
+
+                <button class="favorite" onclick="toggleFavorite()">
+                    ${favorites.includes(id)
+                        ? "♥ Sevimlilərdən çıxar"
+                        : "♡ Sevimlilərə əlavə et"}
+                </button>
+
+            </div>
+        </div>
+    `;
+}
+
+function addToCart() {
+
+    if (!product) return;
+
+    const sizeElement = document.getElementById("selectedSize");
+    const colorElement = document.getElementById("selectedColor");
+
+    const selectedSize = sizeElement ? sizeElement.value : "";
+    const selectedColor = colorElement ? colorElement.value : "";
+
+    if (sizeElement && !selectedSize) {
+        alert("Zəhmət olmasa razmer seç!");
+        return;
+    }
+
+    if (colorElement && !selectedColor) {
+        alert("Zəhmət olmasa rəng seç!");
+        return;
+    }
+
+    let cart = JSON.parse(
+        localStorage.getItem("aurelineCart") || "[]"
+    );
+
+    const existing = cart.find(item =>
+        item.id === id &&
+        item.size === selectedSize &&
+        item.color === selectedColor
+    );
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price),
+            image: product.image,
+            size: selectedSize,
+            color: selectedColor,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem(
+        "aurelineCart",
+        JSON.stringify(cart)
+    );
+
+    alert("Məhsul səbətə əlavə edildi! 🛒❤️");
+}
+
+function toggleFavorite() {
+
+    if (!product) return;
+
+    let favorites = JSON.parse(
+        localStorage.getItem("aurelineFavorites") || "[]"
+    );
+
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    localStorage.setItem(
+        "aurelineFavorites",
+        JSON.stringify(favorites)
+    );
+
+    const button = document.querySelector(".favorite");
+
+    button.textContent = favorites.includes(id)
+        ? "♥ Sevimlilərdən çıxar"
+        : "♡ Sevimlilərə əlavə et";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,800 @@
+/* ÜMUMİ DİZAYN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    color: #171717;
+}
+
+/* AÇILIŞ ANİMASİYASI */
+.splash {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: splashOut 1s ease 2.5s forwards;
+}
+
+.splash h1 {
+    color: #d4af37;
+    font-size: 36px;
+    letter-spacing: 7px;
+    animation: logoIn 1.5s ease;
+}
+
+.splash p {
+    color: white;
+    letter-spacing: 9px;
+    margin-top: 12px;
+}
+
+@keyframes logoIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+        letter-spacing: 15px;
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 7px;
+    }
+}
+
+@keyframes splashOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* MAĞAZA */
+.store {
+    padding-bottom: 85px;
+    animation: storeIn 1s ease 2.5s both;
+}
+
+@keyframes storeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+header {
+    background: #080808;
+    color: white;
+    padding: 20px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #d4af37;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    text-align: center;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-top: 4px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.header-icons button {
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* AXTARIŞ */
+.search {
+    margin: 15px;
+    display: flex;
+    background: white;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.search input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search button {
+    background: #d4af37;
+    border: none;
+    padding: 0 18px;
+    font-size: 22px;
+}
+
+/* KATEQORİYALAR */
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 15px;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.categories button {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 25px;
+    background: white;
+    color: #222;
+    font-size: 13px;
+}
+
+.categories button:first-child {
+    background: #111;
+    color: #d4af37;
+}
+
+/* BANNER */
+.banner {
+    margin: 15px;
+    min-height: 180px;
+    background: linear-gradient(135deg, #090909, #333, #090909);
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 13px;
+    padding: 20px;
+}
+
+.banner h2 {
+    color: #d4af37;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.banner p {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.banner button {
+    background: #d4af37;
+    color: #111;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* BÖLMƏLƏR */
+.section {
+    padding: 20px 15px;
+}
+
+.section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    border-left: 4px solid #d4af37;
+    padding-left: 10px;
+}
+
+/* KATEQORİYA SİYAHISI */
+.category-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.category-list div {
+    min-width: 65px;
+    font-size: 27px;
+}
+
+.category-list p {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* MƏHSULLAR */
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+.product-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 14px;
+    padding: 10px 9px 5px;
+}
+
+.product-card .price {
+    color: #a17b17;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px 9px;
+}
+
+.product-card button {
+    background: #111;
+    color: #d4af37;
+    border: none;
+    padding: 10px;
+    width: calc(100% - 18px);
+    margin: 5px 9px 10px;
+    border-radius: 7px;
+}
+
+/* AŞAĞI MENYU */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #080808;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 3px;
+    border-top: 1px solid #d4af37;
+    z-index: 100;
+}
+
+footer button {
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-size: 21px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+footer span {
+    color: white;
+    font-size: 9px;
+}
+
+/* BÖYÜK EKRANLARDA TAM EN */
+@media (min-width: 700px) {
+    .store {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .products {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-card img {
+        height: 230px;
+    }
+}
+
+/* AURELINE LUXURY CART */
+
+.cart-section {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 450px;
+    background: #111;
+    color: #d4af37;
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 25px;
+    z-index: 9999;
+    box-shadow: 0 0 30px rgba(212,175,55,0.3);
+}
+
+.cart-section h2 {
+    text-align: center;
+    color: #d4af37;
+}
+
+.cart-section h3 {
+    border-top: 1px solid #d4af37;
+    padding-top: 15px;
+}
+
+.cart-section button {
+    background: #d4af37;
+    color: #111;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* TELEFON ÜÇÜN */
+@media (max-width: 699px) {
+    .store {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    header {
+        width: 100%;
+    }
+
+    .banner {
+        min-height: 160px;
+    }
+
+    .banner h2 {
+        font-size: 19px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+}
+/* AURELINE SƏBƏT PANELİ */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 350px;
+    max-width: 90%;
+    height: 100vh;
+    background: #fff;
+    z-index: 9999;
+    padding: 22px;
+    box-sizing: border-box;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    transition: right 0.4s ease;
+    overflow-y: auto;
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.cart-header h2 {
+    color: #b18a20;
+}
+
+.cart-header button {
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.cart-product {
+    display: flex;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-product img {
+    width: 75px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-product h4 {
+    margin: 5px 0;
+}
+
+.cart-product p {
+    margin: 5px 0;
+}
+
+.remove-cart {
+    background: #b18a20;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-footer {
+    margin-top: 25px;
+    color: #b18a20;
+}
+/* AÇILAN MENYU */
+.menu-panel {
+    display: none;
+    position: absolute;
+    right: 15px;
+    top: 75px;
+    width: 200px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    z-index: 999;
+}
+
+.menu-panel.active {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-panel a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+/* PREMIUM DÜYMƏSİ */
+
+.premium-open-btn {
+    background: linear-gradient(135deg, #d6ad52, #f8e4a2);
+    color: #17120a;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PREMIUM ARXA FON */
+
+.premium-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.premium-modal.active {
+    display: flex;
+}
+
+/* PREMIUM KART */
+
+.premium-card {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    background: linear-gradient(145deg, #171717, #050505);
+    border: 1px solid #c9a44c;
+    border-radius: 24px;
+    padding: 30px 22px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+}
+
+.premium-close {
+    position: absolute;
+    right: 16px;
+    top: 10px;
+    background: none;
+    border: none;
+    color: #d8b65b;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.premium-crown {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.premium-card h2 {
+    color: #e4c16d;
+    letter-spacing: 5px;
+    font-size: 23px;
+    margin: 5px;
+}
+
+.premium-card h3 {
+    color: #f5dda0;
+    letter-spacing: 4px;
+    font-size: 19px;
+}
+
+.premium-subtitle {
+    color: #aaa;
+    font-size: 12px;
+    margin: 15px 0 22px;
+}
+
+/* QİYMƏT */
+
+.premium-price {
+    margin: 20px 0;
+    color: #e8c56d;
+}
+
+.premium-price span {
+    font-size: 43px;
+    font-weight: bold;
+}
+
+.premium-price small {
+    display: block;
+    color: #c9b47d;
+    letter-spacing: 2px;
+}
+
+/* ÜSTÜNLÜKLƏR */
+
+.premium-benefits {
+    text-align: left;
+    margin: 25px 0;
+    border-top: 1px solid #554522;
+    border-bottom: 1px solid #554522;
+    padding: 12px 0;
+}
+
+.premium-benefits p {
+    color: #eee;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+/* QOŞULMA DÜYMƏSİ */
+
+.premium-join {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c39a3c, #f6df9a);
+    color: #17120a;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.premium-join:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 18px #c9a44c;
+}
+
+.premium-note {
+    color: #999;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+#premiumMessage {
+    color: #e8c56d;
+    font-size: 13px;
+}
+/* AURELINE VIP PREMIUM */
+
+.vip-card {
+    background: linear-gradient(145deg, #29200d, #080808);
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    padding: 25px 18px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.15);
+}
+
+.vip-crown {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.vip-card h3 {
+    color: #e5c66b;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.vip-status {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.vip-price {
+    color: #e5c66b;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+#vipExpiry {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.vip-card button {
+    background: linear-gradient(135deg, #d4af37, #f7e4a0);
+}
+.vip-box {
+    background: linear-gradient(135deg, #292319, #111);
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.vip-box h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.vip-box p {
+    color: #fff;
+    margin-top: 10px;
+}
+.premium-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.premium-modal.active {
+    display: flex;
+}
+.vip-card {
+    text-align: center;
+    background: #242018;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.vip-crown {
+    font-size: 35px;
+}
+
+.vip-card h3 {
+    color: #d4af37;
+    margin: 12px;
+}
+
+.vip-status {
+    color: #d4af37;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.vip-price {
+    font-size: 23px;
+    color: #d4af37;
+    margin: 15px;
+}
+.catalog {
+    padding: 20px;
+}
+.checkout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.checkout-modal.active {
+    display: flex;
+}
+
+.checkout-box {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.checkout-box h2 {
+    color: #222;
+    text-align: center;
+}
+
+.checkout-box input,
+.checkout-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.checkout-box textarea {
+    min-height: 80px;
+}
+
+.checkout-box form button {
+    width: 100%;
+    padding: 14px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 12px;
+}

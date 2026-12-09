@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELINE | Sevimlilər</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f6f4;
+    color: #333;
+}
+
+header {
+    background: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+header a {
+    text-decoration: none;
+    color: #555;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+#favorites {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    position: relative;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 12px 0;
+}
+
+.price {
+    color: #d77c91;
+    font-weight: bold;
+}
+
+.remove {
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    background: #e9d4d9;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 50px;
+    background: white;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AURELINE</div>
+    <a href="index.html">← Mağazaya qayıt</a>
+</header>
+
+<div class="container">
+    <h1>Sevimlilərim ❤️</h1>
+    <div id="favorites"></div>
+</div>
+
+<script>
+const products = JSON.parse(
+    localStorage.getItem("aurelineAllProducts") || "[]"
+);
+
+const adminProducts = JSON.parse(
+    localStorage.getItem("aurelineProducts") || "[]"
+);
+
+const allProducts = [
+    ...products,
+    ...adminProducts
+];
+
+function showFavorites() {
+    const favorites = JSON.parse(
+        localStorage.getItem("aurelineFavorites") || "[]"
+    );
+
+    const area = document.getElementById("favorites");
+
+    const savedProducts = allProducts.filter(product =>
+        favorites.includes(product.id)
+    );
+
+    if (savedProducts.length === 0) {
+        area.innerHTML = `
+            <div class="empty">
+                <h2>Hələ sevimlin yoxdur ❤️</h2>
+                <p>Mağazadan bəyəndiyin məhsulları seç!</p>
+            </div>
+        `;
+        return;
+    }
+
+    area.innerHTML = savedProducts.map(product => `
+        <div class="product-card">
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p class="price">${Number(product.price).toFixed(2)} AZN</p>
+            <button class="remove" onclick="removeFavorite(${product.id})">
+                Sevimlilərdən sil
+            </button>
+        </div>
+    `).join("");
+}
+
+function removeFavorite(id) {
+    let favorites = JSON.parse(
+        localStorage.getItem("aurelineFavorites") || "[]"
+    );
+
+    favorites = favorites.filter(item => item !== id);
+
+    localStorage.setItem(
+        "aurelineFavorites",
+        JSON.stringify(favorites)
+    );
+
+    showFavorites();
+}
+
+showFavorites();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELINE SHOP | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>AURELINE</h1>
+        <span>ADMIN PANEL</span>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Mağazanı idarə et</h2>
+        <div class="admin-dashboard">
+
+    <div class="dashboard-card">
+        <h3>📦 Məhsullar</h3>
+        <p id="totalProducts">0</p>
+    </div>
+    <div class="dashboard-card">
+    <h3>💰 Ümumi satış</h3>
+    <p id="totalSales">0.00 AZN</p>
+</div>
+
+    <div class="dashboard-card">
+        <h3>🛒 Sifarişlər</h3>
+        <p id="totalOrders">0</p>
+    </div>
+
+</div>
+
+<div class="admin-menu">
+    <button onclick="document.getElementById('productForm').scrollIntoView()">➕ Məhsul əlavə et</button>
+
+    <button onclick="document.querySelector('.product-management').scrollIntoView()">📦 Məhsulları idarə et</button>
+
+    <button onclick="document.getElementById('adminOrders').scrollIntoView()">🛒 Sifarişlər</button>
+
+    <button onclick="location.href='index.html'">🏠 Mağazaya qayıt</button>
+    <button onclick="document.getElementById('adminCustomers').scrollIntoView()">
+    👥 Müştərilər
+</button>
+</div>
+        <p class="subtitle">Yeni məhsul əlavə et</p>
+
+        <form id="productForm">
+
+            <label>Məhsulun şəkilləri (bir neçə şəkil seç)</label>
+
+<input type="file" id="productImages"
+    accept="image/*" multiple required>
+
+<div id="imagePreview" class="image-preview"></div>
+
+            <label>Məhsulun adı</label>
+            <input type="text" id="productName"
+                placeholder="Məsələn: Luxury Çanta" required>
+
+            <label>Məhsulun qiyməti (AZN)</label>
+            <input type="number" id="productPrice"
+                placeholder="49.90" min="0.01" step="0.01" required>
+
+            <label>Kateqoriya</label>
+            <select id="productCategory">
+                <option>Geyim</option>
+                <option>Çanta</option>
+                <option>Aksesuar</option>
+                <option>Ayaqqabı</option>
+                <option>Gözəllik</option>
+                <option>Digər</option>
+            </select>
+
+            <label>Razmer</label>
+<input type="text" id="productSize"
+placeholder="S, M, L, XL və ya 36, 37, 38">
+
+<label>Rəng</label>
+<input type="text" id="productColor"
+placeholder="Qara, ağ, çəhrayı">
+
+<label>Yaş</label>
+<input type="text" id="productAge"
+placeholder="Məsələn: 5-7 yaş">
+
+<label>Cinsiyyət</label>
+<select id="productGender">
+    <option value="">Seç</option>
+    <option>Qadın</option>
+    <option>Kişi</option>
+    <option>Uşaq</option>
+    <option>Uniseks</option>
+</select>
+
+<label>Material</label>
+<input type="text" id="productMaterial"
+placeholder="Pambıq, dəri və s.">
+<label>Məhsul haqqında</label>
+<textarea id="productDescription"
+    placeholder="Məhsul haqqında ətraflı məlumat yaz..."
+    rows="4"></textarea>
+
+<label>Məhsul sayı</label>
+<input type="number" id="productStock"
+placeholder="Məsələn: 20" min="0">
+            <button type="submit">+ MƏHSUL ƏLAVƏ ET</button>
+
+        </form>
+
+        <section class="product-management">
+            <h2>Məhsullarım</h2>
+            <div id="adminProducts"></div>
+        </section>
+        <section class="product-management">
+    <h2>📦 Sifarişlərin idarə edilməsi</h2>
+    <div id="adminOrders"></div>
+</section>
+<section class="product-management">
+    <h2>👥 Müştərilər</h2>
+    <div id="adminCustomers">
+        <p>Müştəri məlumatları burada görünəcək.</p>
+    </div>
+</section>
+
+        <a href="index.html" class="back-link">
+            ← Mağazaya qayıt
+        </a>
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
